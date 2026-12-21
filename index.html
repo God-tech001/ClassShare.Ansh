@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="theme-color" content="#101827"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SmartClass Share </title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#" id="homeBrand"><span class="brand-mark">📚</span><span><b>SmartClass Share</b><small>Your Classroom. Your Files.</small></span></a>
+  
+</header>
+<main>
+  <section id="home" class="screen">
+    <div class="intro"><h1>Welcome to SmartClass Share</h1><p>Upload and view classroom files easily.</p></div>
+    <div class="main-actions">
+      <button class="action-card upload" id="uploadHome"><span class="action-icon">📤</span><span class="action-title">UPLOAD</span><span class="action-sub">Share your classroom files</span></button>
+      <button class="action-card seen" id="seenHome"><span class="action-icon">📂</span><span class="action-title">SEEN</span><span class="action-sub">Open shared classroom files</span></button>
+    </div>
+    <div class="home-foot"><span class="dot"></span> Files expire automatically after 15 days <span class="sep">•</span> Up to 50 MB per file</div>
+    
+  </section>
+
+  <section id="password" class="screen hidden">
+    <button class="back" data-home>← Back</button>
+    <div class="password-card">
+      <div class="lock-icon">⌑</div><span class="eyebrow">RESTRICTED AREA</span><h2>Uploader access</h2>
+      <p>Enter the upload passcode to manage classroom files.</p>
+      <form id="passwordForm"><input id="passcode" type="password" placeholder="Enter passcode" autocomplete="current-password"><button class="primary" type="submit">Continue <span>→</span></button></form>
+      <div id="passError" class="error"></div><small class="muted">Ye browser password yaad rakhega.</small>
+    </div>
+  </section>
+
+  <section id="classes" class="screen hidden">
+    <button class="back" data-home>← Home</button>
+    <div class="page-heading"><div><span class="eyebrow">YOUR CLASSROOM</span><h2>Select a class</h2><p>Choose the class folder to continue.</p></div><span class="mode-badge" id="modeBadge">UPLOAD MODE</span></div>
+    <div class="class-grid">
+      <button class="class-card" data-class="9"><span class="class-number">09</span><span><b>Class 9</b><small>Open class folder</small></span><span class="chevron">›</span></button>
+      <button class="class-card" data-class="10"><span class="class-number">10</span><span><b>Class 10</b><small>Open class folder</small></span><span class="chevron">›</span></button>
+      <button class="class-card" data-class="11"><span class="class-number">11</span><span><b>Class 11</b><small>Open class folder</small></span><span class="chevron">›</span></button>
+      <button class="class-card" data-class="12"><span class="class-number">12</span><span><b>Class 12</b><small>Open class folder</small></span><span class="chevron">›</span></button>
+    </div>
+  </section>
+
+  <section id="library" class="screen hidden">
+    <button class="back" id="backClasses">← Classes</button>
+    <div class="page-heading"><div><span class="eyebrow" id="classEyebrow">CLASS FOLDER</span><h2 id="classHeading">Class 9</h2><p id="librarySub">Your classroom files appear here.</p></div><span class="mode-badge" id="libraryMode">UPLOAD</span></div>
+    <div id="uploadPanel" class="upload-panel">
+      <div class="upload-title"><div><b>Upload new files</b><small>Choose one or more files from your laptop.</small></div><span class="plus">＋</span></div>
+      <label class="drop-zone" for="filePicker"><span class="cloud">⇧</span><b>Click to choose files</b><small>Images, videos, audio, PDF, PPT, DOCX and more</small><span class="size-limit">MAX 50 MB PER FILE</span></label>
+      <input id="filePicker" type="file" multiple hidden>
+      <div id="chosenFiles" class="chosen-files"></div>
+      <div class="upload-bottom"><span id="uploadStatus" class="muted">Files sabhi devices par dikhengi.</span><button id="saveFiles" class="primary" disabled>Upload files <span>→</span></button></div>
+    </div>
+    <div class="list-heading"><b>Class files</b><span id="fileCount">0 FILES</span></div>
+    <div id="fileList" class="file-list"><div class="empty"><span>▤</span><b>No files yet</b><small>Upload files to see them here.</small></div></div>
+  </section>
+  <div id="fileViewer" class="viewer-modal hidden" role="dialog" aria-modal="true" aria-labelledby="viewerTitle">
+    <div class="viewer-window">
+      <div class="viewer-header"><b id="viewerTitle">File preview</b><button id="closeViewer" type="button" aria-label="Close preview">✕</button></div>
+      <div id="viewerContent" class="viewer-content"></div>
+    </div>
+  </div>
+</main>
+<footer><span class="footer-mark">S</span> SmartClass Share <span class="footer-sep">·</span> Built for better classrooms</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
